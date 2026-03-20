@@ -1,0 +1,3 @@
+@for (item of organizations$ | async; track item.id) {
+  <p [routerLink]="['/organizations', item.id]">{{item.name}}</p>
+}

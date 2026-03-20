@@ -1,0 +1,8 @@
+<nav>
+  @if (currentUser$ | async; as currentUser) {
+    <span>Welcome, {{ currentUser.name }}</span>
+    <button (click)="logout()">Logout</button>
+  } @else {
+    <button routerLink="/login">Login</button>
+  }
+</nav>

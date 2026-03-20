@@ -1,0 +1,10 @@
+@if (organization$ | async; as org) {
+  <div>
+    <h2>{{ org.name }}</h2>
+    @if (org.description) {
+      <p>{{ org.description }}</p>
+    }
+  </div>
+} @else {
+  <div>Loading...</div>
+}
