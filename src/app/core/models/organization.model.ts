@@ -2,8 +2,6 @@ export interface Organization {
   id: number;
   name: string;
   description?: string;
-  createdAt: string;
-  updatedAt: string;
   projects?: Project[];
   memberships?: Membership[];
 }
@@ -13,23 +11,18 @@ export interface Project {
   name: string;
   description?: string;
   organizationId: number;
-  createdAt: string;
-  updatedAt: string;
-  tasks?: TaskItem[];
+  organization?: Organization;
+  taskItems?: TaskItem[];
 }
 
 export interface TaskItem {
   id: number;
   title: string;
   description?: string;
-  status: TaskStatus;
-  priority: TaskPriority;
   projectId: number;
+  project?: Project;
   userId?: string;
-  assignedUser?: User;
-  createdAt: string;
-  updatedAt: string;
-  comments?: Comment[];
+  user?: User;
 }
 
 export interface Comment {
@@ -38,39 +31,23 @@ export interface Comment {
   taskItemId: number;
   userId: string;
   user?: User;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface Membership {
   id: number;
   userId: string;
+  email: string;
   organizationId: number;
-  user?: User;
-  organization?: Organization;
-  organizationRoles: OrganizationRole[];
+  roles: OrganizationRole[];
 }
 
 export interface OrganizationRole {
   id: number;
-  membershipId: number;
-  role: OrgRole;
+  name: OrgRole;
 }
 
 // User interface imported from user.model.ts to avoid duplication
 import { User } from './user.model';
-
-export enum TaskStatus {
-  ToDo = 'ToDo',
-  InProgress = 'InProgress',
-  Done = 'Done'
-}
-
-export enum TaskPriority {
-  Low = 'Low',
-  Medium = 'Medium',
-  High = 'High'
-}
 
 export enum OrgRole {
   Admin = 'Admin',
@@ -93,22 +70,8 @@ export interface CreateProjectRequest {
   description?: string;
 }
 
-export interface UpdateProjectRequest {
-  name: string;
-  description?: string;
-}
-
 export interface CreateTaskRequest {
   projectId: number;
   title: string;
   description?: string;
-  priority?: TaskPriority;
-}
-
-export interface UpdateTaskRequest {
-  title?: string;
-  description?: string;
-  status?: TaskStatus;
-  priority?: TaskPriority;
-  userId?: string;
 }
