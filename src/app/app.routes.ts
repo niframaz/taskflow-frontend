@@ -29,5 +29,11 @@ export const routes: Routes = [
       import('./features/auth/login/login/login').then((m) => m.Login),
     canActivate: [loginGuard],
   },
+  {
+    path: 'signup',
+    loadComponent: () =>
+      import('./features/auth/signup/signup').then((m) => m.default),
+    canActivate: [loginGuard],
+  },
   { path: '**', redirectTo: '/' },
 ];

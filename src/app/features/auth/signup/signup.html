@@ -1,0 +1,113 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Create Account</h1>
+      <p>Join TaskFlow to manage your projects</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter your full name"
+          [class.error]="nameControl?.invalid && nameControl?.touched"
+        />
+        @if (nameControl?.invalid && nameControl?.touched) {
+          <span class="error-message">
+            @if (nameControl?.errors?.['required']) {
+              Name is required
+            }
+            @if (nameControl?.errors?.['minlength']) {
+              Name must be at least 2 characters
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.error]="emailControl?.invalid && emailControl?.touched"
+        />
+        @if (emailControl?.invalid && emailControl?.touched) {
+          <span class="error-message">
+            @if (emailControl?.errors?.['required']) {
+              Email is required
+            }
+            @if (emailControl?.errors?.['email']) {
+              Please enter a valid email
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Create a password"
+          [class.error]="passwordControl?.invalid && passwordControl?.touched"
+        />
+        @if (passwordControl?.invalid && passwordControl?.touched) {
+          <span class="error-message">
+            @if (passwordControl?.errors?.['required']) {
+              Password is required
+            }
+            @if (passwordControl?.errors?.['minlength']) {
+              Password must be at least 8 characters
+            }
+          </span>
+        }
+        <span class="hint">Minimum 8 characters with uppercase, lowercase, number and special character</span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.error]="confirmPasswordControl?.invalid && confirmPasswordControl?.touched"
+        />
+        @if (confirmPasswordControl?.invalid && confirmPasswordControl?.touched) {
+          <span class="error-message">
+            @if (confirmPasswordControl?.errors?.['required']) {
+              Please confirm your password
+            }
+            @if (confirmPasswordControl?.errors?.['passwordMismatch']) {
+              Passwords do not match
+            }
+          </span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-error">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="signupForm.invalid || loading"
+      >
+        {{ loading ? 'Creating Account...' : 'Sign Up' }}
+      </button>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+      </div>
+    </form>
+  </div>
+</div>

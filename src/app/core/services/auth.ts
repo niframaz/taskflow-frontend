@@ -33,7 +33,18 @@ export class Auth {
   }
 
   register(request: RegisterRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/register`, request);
+    return this.http
+      .post<LoginResponse>(`${this.baseUrl}/register`, request)
+      .pipe(
+        tap((res) => {
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('user', JSON.stringify(res.user));
+          this.currentUserSubject.next(res.user);
+        }),
+        catchError((error) => {
+          return throwError(() => error);
+        })
+      );
   }
 
   logout() {
